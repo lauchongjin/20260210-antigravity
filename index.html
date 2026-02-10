@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Medical Charges Data Visualization Dashboard">
+    <title>Medical Charges Analytics Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">
+                <span class="icon">📊</span>
+                Medical Charges Analytics
+            </h1>
+            <p class="header-subtitle">Interactive Data Visualization Dashboard</p>
+        </div>
+    </header>
+
+    <!-- Hero Metrics Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-card" data-metric="patients">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="total-patients">0</div>
+                        <div class="metric-label">Total Patients</div>
+                    </div>
+                </div>
+
+                <div class="metric-card" data-metric="charges">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="avg-charges">$0</div>
+                        <div class="metric-label">Average Charges</div>
+                    </div>
+                </div>
+
+                <div class="metric-card" data-metric="smokers">
+                    <div class="metric-icon">🚬</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="smoker-ratio">0%</div>
+                        <div class="metric-label">Smoker Rate</div>
+                    </div>
+                </div>
+
+                <div class="metric-card" data-metric="age">
+                    <div class="metric-icon">📅</div>
+                    <div class="metric-content">
+                        <div class="metric-value" id="avg-age">0</div>
+                        <div class="metric-label">Average Age</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Panel -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-panel">
+                <h3 class="filter-title">Filters</h3>
+
+                <div class="filter-group">
+                    <label class="filter-label">Smoker Status</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="smoker" data-value="all">All</button>
+                        <button class="filter-btn" data-filter="smoker" data-value="yes">Smokers</button>
+                        <button class="filter-btn" data-filter="smoker" data-value="no">Non-Smokers</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Gender</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="gender" data-value="all">All</button>
+                        <button class="filter-btn" data-filter="gender" data-value="male">Male</button>
+                        <button class="filter-btn" data-filter="gender" data-value="female">Female</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Region</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="region" data-value="all">All</button>
+                        <button class="filter-btn" data-filter="region" data-value="northeast">Northeast</button>
+                        <button class="filter-btn" data-filter="region" data-value="northwest">Northwest</button>
+                        <button class="filter-btn" data-filter="region" data-value="southeast">Southeast</button>
+                        <button class="filter-btn" data-filter="region" data-value="southwest">Southwest</button>
+                    </div>
+                </div>
+
+                <button class="reset-btn" id="reset-filters">Reset All Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Visualizations -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Distribution Chart -->
+            <div class="chart-section">
+                <div class="chart-card">
+                    <h2 class="chart-title">Charges Distribution</h2>
+                    <p class="chart-description">Distribution of medical charges across all patients</p>
+                    <div id="distribution-chart" class="chart-container"></div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="chart-grid">
+                <!-- Scatter Plot -->
+                <div class="chart-card">
+                    <h2 class="chart-title">Age vs Charges</h2>
+                    <p class="chart-description">Correlation between patient age and medical charges</p>
+                    <div id="scatter-chart" class="chart-container"></div>
+                </div>
+
+                <!-- Demographics -->
+                <div class="chart-card">
+                    <h2 class="chart-title">Demographics Breakdown</h2>
+                    <p class="chart-description">Patient distribution by category</p>
+                    <div id="demographics-chart" class="chart-container demographics-grid"></div>
+                </div>
+            </div>
+
+            <!-- Regional Analysis -->
+            <div class="chart-section">
+                <div class="chart-card">
+                    <h2 class="chart-title">Regional Analysis</h2>
+                    <p class="chart-description">Average charges and patient count by region</p>
+                    <div id="regional-chart" class="chart-container"></div>
+                </div>
+            </div>
+
+            <!-- BMI Analysis -->
+            <div class="chart-section">
+                <div class="chart-card">
+                    <h2 class="chart-title">BMI Category Analysis</h2>
+                    <p class="chart-description">Medical charges distribution across BMI categories</p>
+                    <div id="bmi-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Medical Charges Analytics Dashboard | Built with D3.js & Anime.js</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js" type="module"></script>
+</body>
+
+</html>

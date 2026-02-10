@@ -1,0 +1,19 @@
+{
+  "name": "medical-charges-dashboard",
+  "version": "1.0.0",
+  "description": "Interactive medical charges data visualization dashboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "data-visualization",
+    "d3js",
+    "animejs",
+    "dashboard",
+    "medical-data"
+  ],
+  "author": "",
+  "license": "MIT"
+}
