@@ -1,5 +1,4 @@
-```javascript
-// Scatter Plot Chart (Age vs Charges)
+// Scatter Plot (Age vs Charges)
 import { showTooltip, hideTooltip } from '../animations.js';
 
 export function createScatterChart(data) {
@@ -15,16 +14,16 @@ export function createScatterChart(data) {
         .append('svg')
         .attr('width', width)
         .attr('height', height);
-    
+
     // Add radial gradients for scatter points
     const defs = svg.append('defs');
-    
+
     // Blue radial gradient for non-smokers
     const blueRadial = defs.append('radialGradient')
         .attr('id', 'radial-blue');
     blueRadial.append('stop').attr('offset', '0%').attr('stop-color', '#818cf8').attr('stop-opacity', 1);
     blueRadial.append('stop').attr('offset', '100%').attr('stop-color', '#4338ca').attr('stop-opacity', 0.9);
-    
+
     // Red radial gradient for smokers
     const redRadial = defs.append('radialGradient')
         .attr('id', 'radial-red');
@@ -35,7 +34,7 @@ export function createScatterChart(data) {
     const chartHeight = height - margin.top - margin.bottom;
 
     const g = svg.append('g')
-        .attr('transform', `translate(${ margin.left }, ${ margin.top })`);
+        .attr('transform', `translate(${margin.left}, ${margin.top})`);
 
     // Scales
     const x = d3.scaleLinear()
@@ -87,23 +86,26 @@ export function createScatterChart(data) {
     `;
             showTooltip(tooltip, event.pageX + 10, event.pageY - 10);
         })
-        .on('mouseout', function (event, d) { // Added 'd' parameter to access data for stroke color
+        .on('mouseout', function (event, d) {
             d3.select(this)
                 .attr('opacity', 0.75)
                 .attr('r', 4.5)
                 .attr('stroke-width', 1.5)
                 .attr('stroke', d.smoker ? '#dc2626' : '#4338ca');
             hideTooltip(document.getElementById('tooltip'));
-        })
+        });
+
+    // Animate points with stagger
+    g.selectAll('.data-point')
         .transition()
-        .duration(800)
+        .duration(1000)
         .delay((d, i) => i * 2)
-        .attr('r', 4);
+        .attr('r', 4.5);
 
     // Add axes
     g.append('g')
         .attr('class', 'axis')
-        .attr('transform', `translate(0, ${ chartHeight })`)
+        .attr('transform', `translate(0, ${chartHeight})`)
         .call(d3.axisBottom(x));
 
     g.append('g')
@@ -129,35 +131,46 @@ export function createScatterChart(data) {
         .attr('font-size', '12px')
         .text('Medical Charges ($)');
 
-    // Add legend
+    // Add enhanced legend
     const legend = svg.append('g')
-        .attr('transform', `translate(${ width - 150}, 30)`);
+        .attr('class', 'legend-item')
+        .attr('transform', `translate(${width - 160}, 35)`);
 
-    legend.append('circle')
-        .attr('cx', 7)
-        .attr('cy', 7)
-        .attr('r', 5)
-        .attr('fill', '#4f46e5')
-        .attr('opacity', 0.6);
+    // Non-smokers legend
+    const nonSmokerLegend = legend.append('g');
+    nonSmokerLegend.append('circle')
+        .attr('cx', 9)
+        .attr('cy', 9)
+        .attr('r', 6)
+        .attr('fill', 'url(#radial-blue)')
+        .style('stroke', '#4338ca')
+        .style('stroke-width', '1.5px');
 
-    legend.append('text')
-        .attr('x', 20)
-        .attr('y', 12)
+    nonSmokerLegend.append('text')
+        .attr('x', 22)
+        .attr('y', 14)
         .attr('fill', '#f1f5f9')
-        .attr('font-size', '12px')
+        .attr('font-size', '13px')
+        .attr('font-weight', '500')
         .text('Non-Smokers');
 
-    legend.append('circle')
-        .attr('cx', 7)
-        .attr('cy', 32)
-        .attr('r', 5)
-        .attr('fill', '#ef4444')
-        .attr('opacity', 0.6);
+    // Smokers legend
+    const smokerLegend = legend.append('g')
+        .attr('transform', 'translate(0, 28)');
 
-    legend.append('text')
-        .attr('x', 20)
-        .attr('y', 37)
+    smokerLegend.append('circle')
+        .attr('cx', 9)
+        .attr('cy', 9)
+        .attr('r', 6)
+        .attr('fill', 'url(#radial-red)')
+        .style('stroke', '#dc2626')
+        .style('stroke-width', '1.5px');
+
+    smokerLegend.append('text')
+        .attr('x', 22)
+        .attr('y', 14)
         .attr('fill', '#f1f5f9')
-        .attr('font-size', '12px')
+        .attr('font-size', '13px')
+        .attr('font-weight', '500')
         .text('Smokers');
 }
